@@ -48,6 +48,18 @@ enum Commands {
     },
     /// Инициализировать новый репозиторий
     Init,
+    /// Переключиться на другую ветку
+    Checkout {
+        /// Имя ветки
+        branch: String,
+    },
+    /// Клонировать репозиторий
+    Clone {
+        /// URL репозитория
+        url: String,
+        /// Путь для клонирования (опционально)
+        path: Option<String>,
+    },
 }
 
 fn main() -> Result<()> {
@@ -61,6 +73,8 @@ fn main() -> Result<()> {
         Commands::Branch { name, delete } => commands::branch::run(name, delete)?,
         Commands::Diff { staged } => commands::diff::run(staged)?,
         Commands::Init => commands::init::run()?,
+        Commands::Checkout { branch } => commands::checkout::run(branch)?,
+        Commands::Clone { url, path } => commands::clone::run(url, path)?,
     }
 
     Ok(())

@@ -2,6 +2,12 @@
 name = "gitcli"
 version = "0.1.0"
 edition = "2024"
+authors = ["FUXKVOB"]
+description = "Простой Git CLI на Rust"
+repository = "https://github.com/FUXKVOB/Goq"
+license = "MIT"
+keywords = ["git", "cli", "version-control"]
+categories = ["command-line-utilities", "development-tools"]
 
 [dependencies]
 git2 = "0.20"

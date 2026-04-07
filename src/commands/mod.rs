@@ -5,3 +5,5 @@ pub mod commit;
 pub mod branch;
 pub mod diff;
 pub mod init;
+pub mod checkout;
+pub mod clone;
